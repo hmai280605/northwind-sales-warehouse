@@ -1,0 +1,401 @@
+customer_id,segment,expected_orders,employee_id,preferred_categories
+1,Regular,33,9,"Chips, Snacks;Pasta;Oil"
+2,Loyal,51,7,Cereal;Oil;Pasta
+3,Loyal,36,1,Dried Fruit & Nuts;Beverages;Canned Meat
+4,Loyal,64,2,Canned Fruit & Vegetables;Dried Fruit & Nuts;Cereal
+5,Churned,4,9,Dairy Products;Beverages;Dried Fruit & Nuts
+6,Regular,14,9,Beverages;Grains;Oil
+7,Regular,9,2,Beverages;Oil;Cereal
+8,Loyal,48,4,"Chips, Snacks;Jams, Preserves;Beverages"
+9,Regular,27,5,Sauces;Beverages;Dairy Products
+10,Churned,4,5,"Sauces;Grains;Chips, Snacks"
+11,Churned,4,2,Canned Meat;Candy;Condiments
+12,Churned,10,5,Candy;Pasta;Cereal
+13,Regular,25,5,"Chips, Snacks;Sauces;Dried Fruit & Nuts"
+14,Regular,25,8,"Condiments;Oil;Chips, Snacks"
+15,One-time,1,1,"Sauces;Pasta;Chips, Snacks"
+16,One-time,1,1,Canned Meat;Sauces;Oil
+17,Loyal,58,1,Soups;Canned Fruit & Vegetables;Baked Goods & Mixes
+18,Regular,16,2,"Cereal;Dried Fruit & Nuts;Chips, Snacks"
+19,Regular,12,8,Candy;Canned Fruit & Vegetables;Condiments
+20,Loyal,39,5,"Beverages;Candy;Chips, Snacks"
+21,Regular,23,4,Grains;Soups;Condiments
+22,One-time,1,8,"Jams, Preserves;Oil;Pasta"
+23,Loyal,53,7,"Dried Fruit & Nuts;Jams, Preserves;Soups"
+24,One-time,1,7,Sauces;Condiments;Beverages
+25,Churned,7,2,Pasta;Candy;Grains
+26,Churned,5,8,Beverages;Dairy Products;Candy
+27,Churned,8,3,Soups;Sauces;Candy
+28,Regular,11,4,Condiments;Canned Fruit & Vegetables;Dried Fruit & Nuts
+29,Regular,11,8,Cereal;Beverages;Condiments
+30,Regular,31,1,Canned Fruit & Vegetables;Canned Meat;Candy
+31,Churned,3,5,Baked Goods & Mixes;Dairy Products;Oil
+32,Regular,15,7,Pasta;Oil;Canned Fruit & Vegetables
+33,Regular,31,4,"Candy;Condiments;Jams, Preserves"
+34,Loyal,56,7,Dried Fruit & Nuts;Soups;Canned Fruit & Vegetables
+35,Regular,31,6,Dried Fruit & Nuts;Pasta;Condiments
+36,Churned,14,6,Canned Fruit & Vegetables;Baked Goods & Mixes;Condiments
+37,Churned,5,6,Cereal;Dairy Products;Soups
+38,One-time,1,7,Candy;Sauces;Dried Fruit & Nuts
+39,Regular,15,7,"Dairy Products;Soups;Chips, Snacks"
+40,Loyal,61,3,"Chips, Snacks;Pasta;Baked Goods & Mixes"
+41,One-time,1,5,"Jams, Preserves;Candy;Dried Fruit & Nuts"
+42,One-time,1,2,Pasta;Oil;Condiments
+43,Regular,22,4,Beverages;Canned Fruit & Vegetables;Sauces
+44,Regular,19,8,Candy;Condiments;Baked Goods & Mixes
+45,Regular,25,1,Canned Meat;Baked Goods & Mixes;Cereal
+46,Loyal,37,8,Dairy Products;Beverages;Baked Goods & Mixes
+47,Churned,6,3,Candy;Soups;Cereal
+48,One-time,1,2,Cereal;Candy;Soups
+49,Regular,12,8,Pasta;Oil;Dairy Products
+50,Churned,5,3,"Chips, Snacks;Soups;Baked Goods & Mixes"
+51,Churned,14,5,"Baked Goods & Mixes;Canned Fruit & Vegetables;Jams, Preserves"
+52,Loyal,62,6,Pasta;Cereal;Grains
+53,Regular,14,6,"Chips, Snacks;Pasta;Dairy Products"
+54,Regular,15,5,Grains;Dairy Products;Candy
+55,Churned,9,4,Soups;Grains;Cereal
+56,Churned,8,2,"Soups;Canned Meat;Chips, Snacks"
+57,Regular,20,4,Baked Goods & Mixes;Oil;Canned Fruit & Vegetables
+58,Regular,20,6,Oil;Soups;Sauces
+59,Regular,30,2,Oil;Grains;Pasta
+60,Loyal,29,3,"Grains;Candy;Chips, Snacks"
+61,Churned,4,1,Dried Fruit & Nuts;Sauces;Grains
+62,Regular,25,4,Baked Goods & Mixes;Candy;Beverages
+63,Churned,5,3,"Cereal;Jams, Preserves;Soups"
+64,Regular,13,2,"Jams, Preserves;Beverages;Sauces"
+65,One-time,1,1,Canned Fruit & Vegetables;Dairy Products;Condiments
+66,Churned,5,1,Canned Meat;Sauces;Beverages
+67,Churned,11,4,Pasta;Sauces;Dried Fruit & Nuts
+68,Regular,36,9,"Cereal;Oil;Jams, Preserves"
+69,Churned,7,1,"Jams, Preserves;Soups;Oil"
+70,Loyal,46,7,"Pasta;Canned Fruit & Vegetables;Chips, Snacks"
+71,Regular,12,7,Grains;Condiments;Candy
+72,Regular,22,9,Pasta;Canned Meat;Baked Goods & Mixes
+73,Churned,9,9,Condiments;Sauces;Dairy Products
+74,Churned,3,5,"Soups;Baked Goods & Mixes;Jams, Preserves"
+75,Loyal,29,6,Dried Fruit & Nuts;Cereal;Beverages
+76,Regular,13,2,"Sauces;Chips, Snacks;Jams, Preserves"
+77,Regular,13,8,Sauces;Beverages;Canned Meat
+78,Loyal,50,8,"Grains;Baked Goods & Mixes;Jams, Preserves"
+79,One-time,1,1,"Sauces;Pasta;Jams, Preserves"
+80,Loyal,73,4,Dried Fruit & Nuts;Oil;Candy
+81,Churned,6,4,"Condiments;Pasta;Jams, Preserves"
+82,Churned,5,7,"Jams, Preserves;Cereal;Soups"
+83,One-time,1,1,"Chips, Snacks;Canned Fruit & Vegetables;Canned Meat"
+84,Regular,24,9,"Condiments;Cereal;Jams, Preserves"
+85,One-time,1,8,Baked Goods & Mixes;Canned Meat;Dairy Products
+86,Regular,20,3,"Cereal;Oil;Chips, Snacks"
+87,One-time,1,2,Cereal;Sauces;Canned Meat
+88,One-time,1,3,Canned Meat;Soups;Baked Goods & Mixes
+89,Regular,23,6,Oil;Pasta;Beverages
+90,Regular,20,6,Canned Meat;Baked Goods & Mixes;Candy
+91,Regular,11,8,"Baked Goods & Mixes;Beverages;Chips, Snacks"
+92,Regular,31,6,Baked Goods & Mixes;Cereal;Condiments
+93,Loyal,58,2,"Sauces;Grains;Jams, Preserves"
+94,Churned,5,1,"Baked Goods & Mixes;Chips, Snacks;Dried Fruit & Nuts"
+95,Regular,8,9,"Soups;Jams, Preserves;Beverages"
+96,Regular,26,7,Baked Goods & Mixes;Dairy Products;Oil
+97,Regular,23,7,Canned Fruit & Vegetables;Canned Meat;Grains
+98,Churned,7,8,Baked Goods & Mixes;Beverages;Canned Meat
+99,Regular,13,4,Sauces;Soups;Candy
+100,Churned,7,1,Grains;Sauces;Canned Fruit & Vegetables
+101,One-time,1,8,"Dried Fruit & Nuts;Jams, Preserves;Baked Goods & Mixes"
+102,Regular,10,1,Candy;Baked Goods & Mixes;Dried Fruit & Nuts
+103,Churned,6,3,"Jams, Preserves;Oil;Grains"
+104,Regular,11,6,Baked Goods & Mixes;Beverages;Soups
+105,Churned,9,4,Soups;Canned Fruit & Vegetables;Baked Goods & Mixes
+106,Regular,23,4,Condiments;Dried Fruit & Nuts;Beverages
+107,Regular,33,5,Soups;Candy;Canned Fruit & Vegetables
+108,One-time,1,5,"Pasta;Chips, Snacks;Cereal"
+109,Loyal,75,1,Pasta;Beverages;Condiments
+110,Regular,27,1,Dried Fruit & Nuts;Cereal;Soups
+111,Churned,6,8,Cereal;Sauces;Soups
+112,Loyal,55,1,Soups;Oil;Baked Goods & Mixes
+113,Regular,8,9,"Canned Fruit & Vegetables;Beverages;Jams, Preserves"
+114,Loyal,74,2,Dried Fruit & Nuts;Grains;Condiments
+115,Loyal,76,8,"Dried Fruit & Nuts;Candy;Jams, Preserves"
+116,One-time,1,5,Canned Meat;Candy;Beverages
+117,Regular,19,6,Beverages;Soups;Sauces
+118,Regular,32,7,Dairy Products;Candy;Condiments
+119,Loyal,32,3,Dairy Products;Baked Goods & Mixes;Oil
+120,Loyal,52,2,Cereal;Oil;Soups
+121,Regular,31,1,"Soups;Baked Goods & Mixes;Chips, Snacks"
+122,Regular,20,5,Canned Meat;Soups;Dairy Products
+123,Regular,21,9,Dried Fruit & Nuts;Canned Meat;Sauces
+124,Churned,11,8,Condiments;Beverages;Pasta
+125,Loyal,53,8,Beverages;Canned Fruit & Vegetables;Candy
+126,One-time,1,9,"Jams, Preserves;Baked Goods & Mixes;Canned Fruit & Vegetables"
+127,Churned,4,5,Oil;Condiments;Canned Fruit & Vegetables
+128,Churned,7,3,Soups;Oil;Canned Fruit & Vegetables
+129,One-time,1,4,Canned Meat;Cereal;Beverages
+130,Regular,36,3,"Dairy Products;Condiments;Chips, Snacks"
+131,Churned,5,8,Canned Fruit & Vegetables;Oil;Condiments
+132,Regular,38,1,Pasta;Candy;Canned Meat
+133,Regular,12,7,"Chips, Snacks;Soups;Cereal"
+134,Regular,25,2,Soups;Dairy Products;Beverages
+135,Regular,14,2,"Dairy Products;Baked Goods & Mixes;Chips, Snacks"
+136,One-time,1,3,Condiments;Baked Goods & Mixes;Candy
+137,Churned,4,5,Dairy Products;Candy;Cereal
+138,Loyal,30,2,"Beverages;Canned Fruit & Vegetables;Jams, Preserves"
+139,Regular,19,6,"Condiments;Jams, Preserves;Soups"
+140,Regular,9,1,"Candy;Grains;Chips, Snacks"
+141,One-time,1,1,"Condiments;Jams, Preserves;Cereal"
+142,Regular,23,9,Sauces;Dairy Products;Beverages
+143,Churned,9,6,Condiments;Baked Goods & Mixes;Sauces
+144,Churned,4,9,Sauces;Cereal;Pasta
+145,Churned,4,2,Candy;Canned Meat;Soups
+146,One-time,1,2,Soups;Beverages;Candy
+147,Churned,8,7,Sauces;Oil;Baked Goods & Mixes
+148,Churned,6,7,Canned Fruit & Vegetables;Oil;Beverages
+149,One-time,1,2,Baked Goods & Mixes;Canned Meat;Canned Fruit & Vegetables
+150,Regular,21,9,Cereal;Sauces;Soups
+151,Loyal,79,9,Dried Fruit & Nuts;Condiments;Soups
+152,Regular,10,3,Soups;Baked Goods & Mixes;Sauces
+153,One-time,1,4,"Dairy Products;Jams, Preserves;Cereal"
+154,Loyal,67,8,"Condiments;Dairy Products;Chips, Snacks"
+155,One-time,1,3,Beverages;Pasta;Canned Fruit & Vegetables
+156,One-time,1,8,Grains;Baked Goods & Mixes;Canned Meat
+157,Regular,24,8,Dairy Products;Oil;Candy
+158,Churned,11,5,"Chips, Snacks;Canned Fruit & Vegetables;Oil"
+159,Regular,28,6,Baked Goods & Mixes;Soups;Beverages
+160,Regular,23,9,Dried Fruit & Nuts;Oil;Beverages
+161,Churned,8,1,Cereal;Beverages;Dried Fruit & Nuts
+162,Regular,25,3,Soups;Baked Goods & Mixes;Canned Meat
+163,Loyal,49,6,Canned Fruit & Vegetables;Dairy Products;Dried Fruit & Nuts
+164,Churned,6,6,Dried Fruit & Nuts;Canned Fruit & Vegetables;Baked Goods & Mixes
+165,Regular,21,5,Oil;Sauces;Dairy Products
+166,One-time,1,7,"Chips, Snacks;Sauces;Canned Fruit & Vegetables"
+167,Regular,23,8,Dairy Products;Sauces;Dried Fruit & Nuts
+168,Churned,5,2,"Chips, Snacks;Oil;Soups"
+169,Regular,14,9,Cereal;Pasta;Canned Meat
+170,Loyal,55,1,Pasta;Grains;Dairy Products
+171,Regular,11,8,"Chips, Snacks;Canned Fruit & Vegetables;Grains"
+172,Regular,18,8,"Condiments;Chips, Snacks;Dairy Products"
+173,One-time,1,1,Candy;Sauces;Soups
+174,Churned,3,2,"Soups;Canned Fruit & Vegetables;Chips, Snacks"
+175,Churned,10,8,Dried Fruit & Nuts;Sauces;Beverages
+176,Regular,15,6,Sauces;Pasta;Condiments
+177,Churned,9,9,Pasta;Cereal;Canned Fruit & Vegetables
+178,One-time,1,9,Sauces;Candy;Soups
+179,Loyal,35,1,Canned Meat;Soups;Dried Fruit & Nuts
+180,Loyal,72,3,Dairy Products;Beverages;Dried Fruit & Nuts
+181,Churned,5,4,"Chips, Snacks;Dairy Products;Cereal"
+182,Regular,26,6,"Chips, Snacks;Dairy Products;Baked Goods & Mixes"
+183,Churned,4,4,"Cereal;Jams, Preserves;Pasta"
+184,Loyal,48,5,"Chips, Snacks;Candy;Dairy Products"
+185,Regular,8,3,Baked Goods & Mixes;Cereal;Oil
+186,Churned,5,6,"Sauces;Jams, Preserves;Condiments"
+187,Regular,31,5,"Pasta;Candy;Jams, Preserves"
+188,Churned,7,3,Condiments;Pasta;Candy
+189,Regular,27,1,Sauces;Condiments;Cereal
+190,Churned,9,5,"Cereal;Chips, Snacks;Candy"
+191,Loyal,62,7,Dairy Products;Grains;Sauces
+192,Churned,6,3,Dried Fruit & Nuts;Beverages;Condiments
+193,Loyal,57,2,"Beverages;Grains;Chips, Snacks"
+194,Churned,5,3,"Beverages;Cereal;Chips, Snacks"
+195,Regular,9,4,Dried Fruit & Nuts;Cereal;Candy
+196,Loyal,64,8,Canned Meat;Candy;Canned Fruit & Vegetables
+197,Churned,7,3,Baked Goods & Mixes;Canned Meat;Cereal
+198,Churned,4,6,"Cereal;Canned Fruit & Vegetables;Jams, Preserves"
+199,Regular,11,7,Canned Meat;Dried Fruit & Nuts;Candy
+200,Regular,25,8,"Pasta;Cereal;Chips, Snacks"
+201,Loyal,53,7,Cereal;Baked Goods & Mixes;Condiments
+202,Churned,5,5,"Oil;Chips, Snacks;Jams, Preserves"
+203,Regular,15,9,Cereal;Sauces;Candy
+204,Loyal,46,9,Oil;Beverages;Candy
+205,Churned,8,3,Canned Meat;Condiments;Grains
+206,Churned,6,8,Cereal;Baked Goods & Mixes;Sauces
+207,Churned,5,4,Baked Goods & Mixes;Grains;Candy
+208,One-time,1,4,Candy;Beverages;Canned Fruit & Vegetables
+209,Regular,22,8,"Jams, Preserves;Grains;Canned Fruit & Vegetables"
+210,Regular,17,6,"Oil;Chips, Snacks;Dried Fruit & Nuts"
+211,Regular,37,3,Oil;Dried Fruit & Nuts;Canned Fruit & Vegetables
+212,Regular,23,8,"Chips, Snacks;Baked Goods & Mixes;Dried Fruit & Nuts"
+213,Churned,5,5,"Grains;Dried Fruit & Nuts;Chips, Snacks"
+214,One-time,1,6,Beverages;Candy;Canned Fruit & Vegetables
+215,Churned,4,4,Canned Meat;Candy;Sauces
+216,Regular,24,4,Candy;Cereal;Oil
+217,Regular,13,3,Candy;Beverages;Canned Meat
+218,Loyal,71,5,Candy;Pasta;Soups
+219,Loyal,65,5,Candy;Cereal;Baked Goods & Mixes
+220,Loyal,29,8,"Jams, Preserves;Grains;Canned Meat"
+221,Churned,4,4,Canned Meat;Oil;Beverages
+222,Regular,18,2,Dried Fruit & Nuts;Canned Fruit & Vegetables;Condiments
+223,Regular,23,8,"Soups;Canned Meat;Chips, Snacks"
+224,Regular,26,9,Condiments;Sauces;Dried Fruit & Nuts
+225,Regular,15,3,Pasta;Canned Meat;Soups
+226,Churned,7,6,Dairy Products;Pasta;Canned Meat
+227,Loyal,40,1,Dried Fruit & Nuts;Pasta;Canned Fruit & Vegetables
+228,Regular,11,4,Grains;Pasta;Dried Fruit & Nuts
+229,Regular,9,5,Soups;Candy;Canned Meat
+230,Regular,19,3,Sauces;Canned Meat;Cereal
+231,Churned,3,4,Canned Meat;Candy;Sauces
+232,Loyal,37,2,Oil;Canned Meat;Canned Fruit & Vegetables
+233,One-time,1,2,"Dairy Products;Jams, Preserves;Cereal"
+234,Regular,17,1,"Pasta;Chips, Snacks;Soups"
+235,Churned,7,7,"Baked Goods & Mixes;Cereal;Jams, Preserves"
+236,Loyal,24,4,"Chips, Snacks;Jams, Preserves;Condiments"
+237,Regular,27,5,Grains;Baked Goods & Mixes;Sauces
+238,Churned,5,3,Oil;Canned Fruit & Vegetables;Cereal
+239,Churned,5,6,"Chips, Snacks;Cereal;Grains"
+240,Churned,5,6,Cereal;Candy;Beverages
+241,Churned,7,5,Dairy Products;Canned Meat;Grains
+242,Regular,15,6,"Canned Fruit & Vegetables;Chips, Snacks;Candy"
+243,Loyal,50,2,Condiments;Oil;Dairy Products
+244,Loyal,60,2,"Pasta;Jams, Preserves;Canned Meat"
+245,Regular,11,7,"Dairy Products;Soups;Chips, Snacks"
+246,Regular,31,5,Dairy Products;Beverages;Condiments
+247,Regular,23,6,Grains;Dairy Products;Candy
+248,One-time,1,3,"Chips, Snacks;Pasta;Soups"
+249,Regular,17,2,Baked Goods & Mixes;Pasta;Soups
+250,Loyal,50,8,Grains;Candy;Canned Meat
+251,Regular,27,5,"Jams, Preserves;Pasta;Dairy Products"
+252,Regular,9,8,Baked Goods & Mixes;Condiments;Dried Fruit & Nuts
+253,Loyal,36,5,"Baked Goods & Mixes;Jams, Preserves;Chips, Snacks"
+254,Churned,7,4,Pasta;Cereal;Baked Goods & Mixes
+255,One-time,1,6,Canned Meat;Dried Fruit & Nuts;Pasta
+256,Churned,5,8,Beverages;Soups;Condiments
+257,Loyal,51,8,Canned Fruit & Vegetables;Dairy Products;Cereal
+258,One-time,1,3,Soups;Grains;Candy
+259,Churned,9,6,"Sauces;Chips, Snacks;Dried Fruit & Nuts"
+260,Loyal,72,6,"Canned Meat;Baked Goods & Mixes;Jams, Preserves"
+261,Regular,21,5,Condiments;Canned Fruit & Vegetables;Baked Goods & Mixes
+262,Regular,12,3,Beverages;Dairy Products;Candy
+263,Regular,23,5,Dried Fruit & Nuts;Canned Meat;Candy
+264,Churned,6,4,Grains;Condiments;Dairy Products
+265,Regular,19,4,Sauces;Candy;Pasta
+266,One-time,1,8,"Oil;Jams, Preserves;Canned Meat"
+267,Regular,17,1,Condiments;Grains;Pasta
+268,Regular,25,1,Beverages;Baked Goods & Mixes;Candy
+269,Loyal,27,8,"Chips, Snacks;Condiments;Canned Meat"
+270,Loyal,57,9,Beverages;Condiments;Soups
+271,Regular,14,8,Grains;Dairy Products;Baked Goods & Mixes
+272,Loyal,28,3,Candy;Pasta;Sauces
+273,Loyal,62,9,"Sauces;Jams, Preserves;Dried Fruit & Nuts"
+274,One-time,1,6,"Oil;Chips, Snacks;Soups"
+275,Churned,7,4,"Canned Fruit & Vegetables;Chips, Snacks;Condiments"
+276,Regular,19,2,"Dairy Products;Jams, Preserves;Canned Meat"
+277,Regular,19,4,Canned Meat;Oil;Sauces
+278,Loyal,59,8,"Soups;Jams, Preserves;Chips, Snacks"
+279,Loyal,72,1,"Jams, Preserves;Canned Fruit & Vegetables;Soups"
+280,One-time,1,7,Oil;Soups;Pasta
+281,Churned,5,5,"Chips, Snacks;Jams, Preserves;Candy"
+282,Regular,11,3,"Baked Goods & Mixes;Jams, Preserves;Condiments"
+283,One-time,1,9,"Pasta;Oil;Jams, Preserves"
+284,Loyal,81,1,"Jams, Preserves;Grains;Chips, Snacks"
+285,Regular,24,2,"Sauces;Chips, Snacks;Condiments"
+286,Regular,19,7,Grains;Beverages;Candy
+287,Loyal,55,9,Dried Fruit & Nuts;Dairy Products;Cereal
+288,Churned,11,2,"Jams, Preserves;Beverages;Chips, Snacks"
+289,One-time,1,1,Cereal;Canned Meat;Grains
+290,Regular,32,1,Canned Fruit & Vegetables;Sauces;Condiments
+291,Regular,23,3,"Chips, Snacks;Pasta;Baked Goods & Mixes"
+292,Churned,11,3,"Baked Goods & Mixes;Sauces;Jams, Preserves"
+293,One-time,1,6,Beverages;Candy;Sauces
+294,Loyal,43,1,Beverages;Cereal;Canned Fruit & Vegetables
+295,Churned,7,7,"Jams, Preserves;Sauces;Canned Fruit & Vegetables"
+296,One-time,1,6,Oil;Dried Fruit & Nuts;Beverages
+297,Regular,18,8,"Baked Goods & Mixes;Beverages;Jams, Preserves"
+298,One-time,1,5,"Sauces;Jams, Preserves;Oil"
+299,Regular,19,9,Beverages;Dairy Products;Soups
+300,Regular,12,9,Dried Fruit & Nuts;Sauces;Dairy Products
+301,Churned,6,4,Canned Fruit & Vegetables;Sauces;Grains
+302,Regular,12,5,"Beverages;Chips, Snacks;Condiments"
+303,Regular,17,5,Dairy Products;Grains;Baked Goods & Mixes
+304,One-time,1,8,Soups;Cereal;Pasta
+305,Regular,15,4,Dried Fruit & Nuts;Condiments;Oil
+306,Regular,21,4,"Soups;Jams, Preserves;Baked Goods & Mixes"
+307,Churned,8,1,Pasta;Oil;Cereal
+308,Regular,17,8,Baked Goods & Mixes;Canned Meat;Grains
+309,Regular,17,8,"Condiments;Chips, Snacks;Baked Goods & Mixes"
+310,One-time,1,9,Dairy Products;Pasta;Condiments
+311,Churned,6,9,"Sauces;Chips, Snacks;Canned Meat"
+312,Churned,8,6,Grains;Canned Meat;Soups
+313,Churned,6,7,Beverages;Cereal;Canned Fruit & Vegetables
+314,Loyal,81,4,Candy;Canned Fruit & Vegetables;Cereal
+315,One-time,1,5,Canned Meat;Canned Fruit & Vegetables;Condiments
+316,Churned,5,7,"Dried Fruit & Nuts;Candy;Chips, Snacks"
+317,One-time,1,5,"Chips, Snacks;Baked Goods & Mixes;Canned Meat"
+318,Regular,17,1,"Soups;Candy;Chips, Snacks"
+319,Loyal,59,9,Sauces;Pasta;Baked Goods & Mixes
+320,One-time,1,3,Beverages;Candy;Dairy Products
+321,One-time,1,3,Canned Fruit & Vegetables;Candy;Beverages
+322,One-time,1,1,Beverages;Dairy Products;Oil
+323,Regular,15,7,"Dairy Products;Chips, Snacks;Canned Fruit & Vegetables"
+324,Churned,10,5,Grains;Candy;Canned Fruit & Vegetables
+325,Regular,14,4,Soups;Canned Meat;Baked Goods & Mixes
+326,One-time,1,2,Sauces;Pasta;Baked Goods & Mixes
+327,Regular,20,4,Grains;Canned Meat;Canned Fruit & Vegetables
+328,One-time,1,8,Sauces;Soups;Canned Meat
+329,One-time,1,6,Condiments;Dairy Products;Pasta
+330,Churned,6,9,Candy;Baked Goods & Mixes;Cereal
+331,Regular,11,9,Candy;Beverages;Soups
+332,Regular,27,1,Sauces;Beverages;Cereal
+333,Regular,20,3,Baked Goods & Mixes;Pasta;Sauces
+334,One-time,1,6,Cereal;Canned Fruit & Vegetables;Sauces
+335,Regular,13,2,"Jams, Preserves;Pasta;Sauces"
+336,Regular,17,6,Cereal;Condiments;Canned Fruit & Vegetables
+337,Regular,23,3,"Baked Goods & Mixes;Canned Fruit & Vegetables;Jams, Preserves"
+338,One-time,1,2,Baked Goods & Mixes;Beverages;Condiments
+339,Regular,20,4,Canned Meat;Beverages;Canned Fruit & Vegetables
+340,Regular,22,1,Soups;Baked Goods & Mixes;Condiments
+341,Churned,7,2,Cereal;Beverages;Soups
+342,Regular,19,4,"Candy;Chips, Snacks;Canned Meat"
+343,Regular,25,1,Candy;Pasta;Cereal
+344,Regular,20,9,Sauces;Beverages;Dairy Products
+345,Regular,16,6,Oil;Pasta;Soups
+346,Churned,7,6,"Jams, Preserves;Beverages;Candy"
+347,Churned,6,6,Baked Goods & Mixes;Sauces;Canned Fruit & Vegetables
+348,Churned,7,2,Grains;Candy;Baked Goods & Mixes
+349,Churned,5,7,Pasta;Beverages;Dairy Products
+350,Regular,17,3,Baked Goods & Mixes;Oil;Grains
+351,Loyal,63,7,Baked Goods & Mixes;Beverages;Candy
+352,Churned,9,4,Baked Goods & Mixes;Condiments;Pasta
+353,Regular,14,6,Dairy Products;Soups;Candy
+354,Regular,15,5,"Grains;Jams, Preserves;Dried Fruit & Nuts"
+355,Regular,12,6,Grains;Dairy Products;Cereal
+356,Regular,16,5,Canned Meat;Beverages;Condiments
+357,Churned,7,3,Condiments;Oil;Canned Fruit & Vegetables
+358,Regular,16,1,Candy;Canned Meat;Dried Fruit & Nuts
+359,Loyal,33,2,"Jams, Preserves;Candy;Pasta"
+360,Churned,7,4,Beverages;Sauces;Oil
+361,Churned,7,3,Canned Meat;Beverages;Soups
+362,One-time,1,8,Dried Fruit & Nuts;Candy;Canned Meat
+363,Churned,4,4,Canned Meat;Grains;Candy
+364,One-time,1,7,Grains;Soups;Oil
+365,Loyal,46,1,"Beverages;Chips, Snacks;Soups"
+366,Loyal,59,8,Grains;Dairy Products;Cereal
+367,Loyal,78,3,Dried Fruit & Nuts;Condiments;Canned Meat
+368,Regular,19,3,"Chips, Snacks;Jams, Preserves;Soups"
+369,One-time,1,1,"Chips, Snacks;Canned Meat;Jams, Preserves"
+370,Regular,26,3,Cereal;Baked Goods & Mixes;Condiments
+371,Churned,3,1,Condiments;Beverages;Sauces
+372,Loyal,72,2,Cereal;Canned Fruit & Vegetables;Dairy Products
+373,Regular,16,6,"Chips, Snacks;Condiments;Candy"
+374,Regular,11,8,Canned Meat;Condiments;Pasta
+375,Loyal,57,1,Pasta;Candy;Grains
+376,Regular,16,5,"Candy;Condiments;Chips, Snacks"
+377,Regular,32,5,"Jams, Preserves;Dairy Products;Canned Meat"
+378,One-time,1,1,Condiments;Baked Goods & Mixes;Canned Fruit & Vegetables
+379,Regular,16,1,"Oil;Soups;Jams, Preserves"
+380,Loyal,48,1,Dairy Products;Grains;Soups
+381,Loyal,48,9,"Canned Fruit & Vegetables;Chips, Snacks;Jams, Preserves"
+382,Loyal,47,8,Cereal;Dairy Products;Canned Fruit & Vegetables
+383,Regular,25,2,"Soups;Oil;Jams, Preserves"
+384,Loyal,24,9,Sauces;Soups;Dairy Products
+385,Loyal,34,1,Soups;Oil;Grains
+386,Loyal,50,4,"Dairy Products;Soups;Chips, Snacks"
+387,Churned,12,7,Sauces;Condiments;Canned Meat
+388,Loyal,49,1,Soups;Dairy Products;Beverages
+389,Regular,15,2,Candy;Canned Fruit & Vegetables;Cereal
+390,Churned,7,1,Baked Goods & Mixes;Candy;Pasta
+391,Loyal,34,5,Canned Fruit & Vegetables;Cereal;Candy
+392,Loyal,55,1,Cereal;Dried Fruit & Nuts;Canned Meat
+393,Regular,19,7,"Jams, Preserves;Chips, Snacks;Grains"
+394,Loyal,57,3,Baked Goods & Mixes;Beverages;Oil
+395,Loyal,26,5,Condiments;Grains;Pasta
+396,Regular,19,5,Baked Goods & Mixes;Pasta;Sauces
+397,Loyal,62,2,"Baked Goods & Mixes;Condiments;Chips, Snacks"
+398,Loyal,27,7,"Jams, Preserves;Sauces;Soups"
+399,Regular,26,7,"Canned Fruit & Vegetables;Condiments;Jams, Preserves"
+400,One-time,1,4,Sauces;Dried Fruit & Nuts;Oil

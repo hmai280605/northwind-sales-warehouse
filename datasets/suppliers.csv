@@ -1,0 +1,11 @@
+id,company,last_name,first_name,email_address,job_title,business_phone,home_phone,mobile_phone,fax_number,address,city,state_province,zip_postal_code,country_region,web_page,notes,attachments
+1,Supplier A,Andersen,Elizabeth A.,supplier1@example.com,Sales Manager,,,,,,,,,,,,
+2,Supplier B,Weiler,Cornelia,supplier2@example.com,Sales Manager,,,,,,,,,,,,
+3,Supplier C,Kelley,Madeleine,supplier3@example.com,Sales Representative,,,,,,,,,,,,
+4,Supplier D,Sato,Naoki,supplier4@example.com,Marketing Manager,,,,,,,,,,,,
+5,Supplier E,Hernandez-Echevarria,Amaya,supplier5@example.com,Sales Manager,,,,,,,,,,,,
+6,Supplier F,Hayakawa,Satomi,supplier6@example.com,Marketing Assistant,,,,,,,,,,,,
+7,Supplier G,Glasson,Stuart,supplier7@example.com,Marketing Manager,,,,,,,,,,,,
+8,Supplier H,Dunton,Bryn Paul,supplier8@example.com,Sales Representative,,,,,,,,,,,,
+9,Supplier I,Sandberg,Mikael,supplier9@example.com,Sales Manager,,,,,,,,,,,,
+10,Supplier J,Sousa,Luis,supplier10@example.com,Sales Manager,,,,,,,,,,,,

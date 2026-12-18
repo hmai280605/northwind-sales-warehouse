@@ -1,0 +1,6 @@
+group_by,display,title,filter_row_source,default
+Category,Category,Sales By Category,SELECT DISTINCT category FROM products ORDER BY category;,0
+country_region,Country/Region,Sales By Country,SELECT DISTINCT country_region FROM customers ORDER BY country_region;,0
+Customer ID,Customer,Sales By Customer,SELECT DISTINCT company FROM customers ORDER BY company;,0
+employee_id,Employee,Sales By Employee,SELECT DISTINCT first_name || ' ' || last_name AS employee_name FROM employees ORDER BY employee_name;,0
+Product ID,Product,Sales by Product,SELECT DISTINCT product_name FROM products ORDER BY product_name;,1
