@@ -1,0 +1,50 @@
+# Phase 1: two separate PostgreSQL services for Northwind's ELT platform.
+# Local development credentials only; host ports bind to loopback.
+services:
+  source-db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: northwind
+      POSTGRES_USER: northwind
+      POSTGRES_PASSWORD: northwind
+    ports:
+      - "127.0.0.1:55433:5432"
+    volumes:
+      - source_pgdata:/var/lib/postgresql/data
+      - ./datasets:/data/datasets:ro
+      - ./nap_postgres.sql:/setup/nap_postgres.sql:ro
+      - ./kiem_tra_postgres.sql:/setup/kiem_tra_postgres.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U northwind -d northwind"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+    networks:
+      - northwind-net
+
+  dwh-db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: warehouse
+      POSTGRES_USER: warehouse
+      POSTGRES_PASSWORD: warehouse
+    ports:
+      - "127.0.0.1:55434:5432"
+    volumes:
+      - warehouse_pgdata:/var/lib/postgresql/data
+      - ./init_warehouse.sql:/docker-entrypoint-initdb.d/01_init_warehouse.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U warehouse -d warehouse"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+    networks:
+      - northwind-net
+
+volumes:
+  source_pgdata:
+  warehouse_pgdata:
+
+networks:
+  northwind-net:
+    driver: bridge
