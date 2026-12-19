@@ -1,0 +1,8 @@
+# Giữ kiểu xuống dòng LF để script chạy được trong Docker khi clone trên Windows.
+* text=auto eol=lf
+*.png binary
+*.pdf binary
+*.mwb binary
+*.zip binary
+*.dump binary
+mywind/** -text

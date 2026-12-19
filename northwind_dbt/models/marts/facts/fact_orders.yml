@@ -1,0 +1,77 @@
+version: 2
+
+models:
+  - name: fact_orders
+    description: Mỗi dòng là một đơn hàng; chứa phí ship, thuế và thời gian giao hàng.
+    columns:
+      - name: order_key
+        data_tests:
+          - unique
+          - not_null
+
+      - name: customer_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_customer')
+                field: customer_key
+
+      - name: employee_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_employee')
+                field: employee_key
+
+      - name: shipper_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_shipper')
+                field: shipper_key
+
+      - name: order_date_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+
+      - name: shipped_date_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+
+      - name: paid_date_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+
+      - name: order_status
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['New', 'Invoiced', 'Shipped', 'Closed']
+
+      - name: shipping_fee
+        data_tests:
+          - not_null
+
+      - name: taxes
+        data_tests:
+          - not_null
+
+      - name: order_total
+        data_tests:
+          - not_null

@@ -1,3 +1,16 @@
+# Môi trường Python
 .venv/
+.venv-dbt/
 __pycache__/
+
+# Log và file tạm
+airflow/logs/
+airflow/plugins/
+logs/
+*.bak
 .DS_Store
+.env
+
+# Bản đóng gói cũ, không cần để chạy hệ thống
+Northwind_Mai_Handoff.zip
+staging.dump

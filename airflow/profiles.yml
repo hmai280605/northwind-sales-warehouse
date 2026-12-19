@@ -1,0 +1,12 @@
+northwind_dbt:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: dwh-db
+      port: 5432
+      user: warehouse
+      password: "{{ env_var('NORTHWIND_DWH_PASSWORD', 'warehouse') }}"
+      dbname: warehouse
+      schema: public
+      threads: 4
