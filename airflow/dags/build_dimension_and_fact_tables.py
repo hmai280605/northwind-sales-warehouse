@@ -30,6 +30,12 @@ with DAG(
     tags=["northwind", "transform", "dbt"],
 ) as dag:
 
+    # Dung lai neu du lieu trong Staging qua cu.
+    dbt_source_freshness = BashOperator(
+        task_id="dbt_source_freshness",
+        bash_command=dbt("source freshness"),
+    )
+
     dbt_cleaning = BashOperator(
         task_id="dbt_cleaning",
         bash_command=dbt("run --select path:models/cleaning"),
@@ -56,4 +62,4 @@ with DAG(
         bash_command=dbt("test"),
     )
 
-    dbt_cleaning >> dbt_dimensions >> dbt_fact_sales >> dbt_fact_orders >> dbt_test
+    dbt_source_freshness >> dbt_cleaning >> dbt_dimensions >> dbt_fact_sales >> dbt_fact_orders >> dbt_test

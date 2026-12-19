@@ -61,6 +61,21 @@ Chỉ dùng trên máy cá nhân.
 Chọn PostgreSQL và điền: host `dwh-db`, port `5432`, database `warehouse`,
 username và password đều là `metabase_reader`. Tài khoản này chỉ đọc được schema `marts`.
 
+## Tạo dashboard Metabase
+
+1. Chạy pipeline xong, cả hai DAG đều xanh, rồi mới làm phần này.
+2. Mở http://localhost:13000, tạo tài khoản và kết nối DWH như hướng dẫn ở trên.
+   Tên hiển thị của database phải là `Northwind DWH`.
+3. Chạy lần lượt ba lệnh, nhập email và mật khẩu Metabase khi được hỏi:
+
+```bash
+docker compose cp metabase airflow-scheduler:/tmp/metabase
+docker compose exec -e METABASE_URL=http://metabase:3000 airflow-scheduler python /tmp/metabase/khai_bao_quan_he.py
+docker compose exec -e METABASE_URL=http://metabase:3000 airflow-scheduler python /tmp/metabase/tao_dashboard.py
+```
+
+4. Trong Metabase, mở bộ sưu tập `Northwind Sales Performance` để xem dashboard.
+
 ## Cấu trúc thư mục
 
 | Đường dẫn | Nội dung |
