@@ -1,11 +1,21 @@
 {{ config(materialized='table') }}
 
-WITH date_range AS (
+-- Dùng chung cho ngày đặt, ngày giao và ngày thanh toán, nên lịch phủ cả ba cột
+-- và lấy trọn năm. Nếu chỉ theo ngày đặt, ngày giao sang năm sau sẽ bị gán -1.
+WITH bounds AS (
+    SELECT
+        LEAST(MIN(order_date), MIN(shipped_date), MIN(paid_date)) AS first_date,
+        GREATEST(MAX(order_date), MAX(shipped_date), MAX(paid_date)) AS last_date
+    FROM {{ ref('clean_orders') }}
+),
+
+date_range AS (
     SELECT generate_series(
-        (SELECT MIN(order_date) FROM {{ ref('clean_orders') }}),
-        (SELECT MAX(order_date) FROM {{ ref('clean_orders') }}),
+        DATE_TRUNC('year', first_date),
+        DATE_TRUNC('year', last_date) + INTERVAL '1 year - 1 day',
         INTERVAL '1 day'
     )::date AS full_date
+    FROM bounds
 )
 
 SELECT

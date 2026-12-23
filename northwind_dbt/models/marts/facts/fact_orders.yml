@@ -75,3 +75,23 @@ models:
       - name: order_total
         data_tests:
           - not_null
+
+      - name: payment_type
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['Check', 'Credit Card', 'Bank Transfer', 'Unknown']
+
+      # NULL là chưa giao hoặc chưa thanh toán; số âm là sai dữ liệu.
+      - name: days_to_ship
+        data_tests:
+          - in_range:
+              arguments:
+                min_value: 0
+
+      - name: days_to_pay
+        data_tests:
+          - in_range:
+              arguments:
+                min_value: 0

@@ -1,5 +1,5 @@
 # Northwind Data Platform: chạy toàn bộ bằng một lệnh `docker compose up -d --build`.
-# Mật khẩu trong file này chỉ dùng cho môi trường học tập trên máy cá nhân.
+# Mật khẩu nằm trong file .env (không đưa lên Git). Xem .env.example.
 
 x-airflow-common: &airflow-common
   build: ./airflow
@@ -7,12 +7,16 @@ x-airflow-common: &airflow-common
   user: "${AIRFLOW_UID:-50000}:0"
   environment:
     AIRFLOW__CORE__EXECUTOR: LocalExecutor
-    AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:airflow@airflow-db:5432/airflow
+    AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:${AIRFLOW_DB_PASSWORD:?Thieu trong file .env}@airflow-db:5432/airflow
     AIRFLOW__CORE__LOAD_EXAMPLES: "false"
     AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "false"
     AIRFLOW__METRICS__TIMER_UNIT_CONSISTENCY: "true"
-    AIRFLOW__WEBSERVER__SECRET_KEY: northwind-local-dev-only
+    AIRFLOW__WEBSERVER__SECRET_KEY: ${AIRFLOW_SECRET_KEY:?Thieu trong file .env}
     AIRFLOW__WEBSERVER__DEFAULT_UI_TIMEZONE: Asia/Ho_Chi_Minh
+    # Dùng cho dlt_pipeline.py và airflow/profiles.yml (dbt).
+    NORTHWIND_SOURCE_DSN: postgresql://northwind:${SOURCE_DB_PASSWORD:?Thieu trong file .env}@source-db:5432/northwind
+    NORTHWIND_WAREHOUSE_DSN: postgresql://warehouse:${DWH_DB_PASSWORD:?Thieu trong file .env}@dwh-db:5432/warehouse
+    NORTHWIND_DWH_PASSWORD: ${DWH_DB_PASSWORD:?Thieu trong file .env}
   volumes:
     - ./airflow/dags:/opt/airflow/dags
     - ./airflow/logs:/opt/airflow/logs
@@ -29,7 +33,7 @@ services:
     environment:
       POSTGRES_DB: northwind
       POSTGRES_USER: northwind
-      POSTGRES_PASSWORD: northwind
+      POSTGRES_PASSWORD: ${SOURCE_DB_PASSWORD:?Thieu trong file .env}
     ports:
       - "127.0.0.1:55433:5432"
     volumes:
@@ -53,7 +57,9 @@ services:
     environment:
       POSTGRES_DB: warehouse
       POSTGRES_USER: warehouse
-      POSTGRES_PASSWORD: warehouse
+      POSTGRES_PASSWORD: ${DWH_DB_PASSWORD:?Thieu trong file .env}
+      # init_warehouse.sql dùng để tạo tài khoản chỉ đọc cho Metabase.
+      METABASE_READER_PASSWORD: ${METABASE_READER_PASSWORD:?Thieu trong file .env}
     ports:
       - "127.0.0.1:55434:5432"
     volumes:
@@ -73,7 +79,7 @@ services:
     environment:
       POSTGRES_DB: airflow
       POSTGRES_USER: airflow
-      POSTGRES_PASSWORD: airflow
+      POSTGRES_PASSWORD: ${AIRFLOW_DB_PASSWORD:?Thieu trong file .env}
     volumes:
       - airflow_pgdata:/var/lib/postgresql/data
     healthcheck:
@@ -92,7 +98,7 @@ services:
       - -c
       - >-
         airflow db migrate &&
-        (airflow users create --username admin --password admin
+        (airflow users create --username admin --password ${AIRFLOW_ADMIN_PASSWORD:?Thieu trong file .env}
         --firstname Northwind --lastname Admin --role Admin
         --email admin@northwind.local || true)
     depends_on:
@@ -127,7 +133,7 @@ services:
     environment:
       POSTGRES_DB: metabase
       POSTGRES_USER: metabase
-      POSTGRES_PASSWORD: metabase
+      POSTGRES_PASSWORD: ${METABASE_DB_PASSWORD:?Thieu trong file .env}
     volumes:
       - metabase_pgdata:/var/lib/postgresql/data
     healthcheck:
@@ -146,7 +152,7 @@ services:
       MB_DB_PORT: "5432"
       MB_DB_DBNAME: metabase
       MB_DB_USER: metabase
-      MB_DB_PASS: metabase
+      MB_DB_PASS: ${METABASE_DB_PASSWORD:?Thieu trong file .env}
     ports:
       - "127.0.0.1:13000:3000"
     restart: unless-stopped

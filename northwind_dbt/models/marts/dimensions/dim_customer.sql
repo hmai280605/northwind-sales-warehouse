@@ -1,7 +1,8 @@
 {{ config(materialized='table') }}
 
 SELECT
-    customer_id AS customer_key,
+    -- Surrogate key do warehouse tự sinh; ID gốc giữ ở cột customer_id.
+    ROW_NUMBER() OVER (ORDER BY customer_id) AS customer_key,
     customer_id,
     COALESCE(company, 'Unknown') AS company,
     first_name,

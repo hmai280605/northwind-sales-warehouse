@@ -29,13 +29,7 @@ with DAG(
     extract_load = BashOperator(
         task_id="extract_load",
         bash_command=f"python {PROJECT_DIR}/dlt_pipeline.py",
-        env={
-            "NORTHWIND_SOURCE_DSN":
-                "postgresql://northwind:northwind@source-db:5432/northwind",
-            "NORTHWIND_WAREHOUSE_DSN":
-                "postgresql://warehouse:warehouse@dwh-db:5432/warehouse",
-        },
-        append_env=True,
+        # Chuỗi kết nối lấy từ biến môi trường trong docker-compose.yml (.env).
     )
 
     # Chỉ chạy khi extract_load thành công.

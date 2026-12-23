@@ -1,0 +1,26 @@
+version: 2
+
+# Lưu các phiên bản của khách hàng và sản phẩm (kiểu SCD Type 2).
+# Mỗi lần chạy, dòng nào thay đổi sẽ được giữ bản cũ kèm dbt_valid_from / dbt_valid_to.
+# Không xoá schema snapshots: lịch sử không dựng lại được từ nguồn.
+
+snapshots:
+  - name: snap_customers
+    description: Lịch sử thay đổi thông tin khách hàng.
+    relation: ref('clean_customers')
+    config:
+      schema: snapshots
+      unique_key: customer_id
+      strategy: check
+      check_cols: all
+      hard_deletes: invalidate
+
+  - name: snap_products
+    description: Lịch sử thay đổi sản phẩm, giá vốn và giá bán.
+    relation: ref('clean_products')
+    config:
+      schema: snapshots
+      unique_key: product_id
+      strategy: check
+      check_cols: all
+      hard_deletes: invalidate

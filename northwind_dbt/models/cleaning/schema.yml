@@ -1,0 +1,217 @@
+version: 2
+
+models:
+  - name: clean_customers
+    description: Khách hàng, đã cắt khoảng trắng và đổi chuỗi rỗng thành NULL.
+    columns:
+      - name: customer_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: company
+        data_tests:
+          - not_null
+
+  - name: clean_employees
+    description: Nhân viên bán hàng.
+    columns:
+      - name: employee_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: clean_products
+    description: Sản phẩm; discontinued đổi từ 0/1 sang true/false.
+    columns:
+      - name: product_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: product_name
+        data_tests:
+          - not_null
+
+      - name: category
+        data_tests:
+          - not_null
+
+      - name: standard_cost
+        data_tests:
+          - not_null
+          - in_range:
+              arguments:
+                min_value: 0
+
+      - name: list_price
+        data_tests:
+          - not_null
+          - in_range:
+              arguments:
+                min_value: 0
+
+      - name: discontinued
+        data_tests:
+          - not_null
+
+  - name: clean_shippers
+    description: Đơn vị vận chuyển.
+    columns:
+      - name: shipper_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: company
+        data_tests:
+          - not_null
+
+  - name: clean_orders_status
+    description: Danh mục trạng thái đơn hàng.
+    columns:
+      - name: status_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: status_name
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['New', 'Invoiced', 'Shipped', 'Closed']
+
+  - name: clean_order_details_status
+    description: Danh mục trạng thái dòng hàng.
+    columns:
+      - name: status_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: status_name
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['Not Allocated', 'Allocated', 'Invoiced', 'Shipped', 'On Order', 'No Stock']
+
+  - name: clean_orders
+    description: Đơn hàng. shipped_date và paid_date để NULL khi chưa giao hoặc chưa thanh toán.
+    columns:
+      - name: order_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: customer_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('clean_customers')
+                field: customer_id
+
+      - name: employee_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('clean_employees')
+                field: employee_id
+
+      - name: shipper_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('clean_shippers')
+                field: shipper_id
+
+      - name: status_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('clean_orders_status')
+                field: status_id
+
+      - name: order_date
+        data_tests:
+          - not_null
+
+      # NULL là đơn chưa thanh toán; accepted_values bỏ qua NULL.
+      - name: payment_type
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['Check', 'Credit Card', 'Bank Transfer']
+
+      - name: shipping_fee
+        data_tests:
+          - not_null
+          - in_range:
+              arguments:
+                min_value: 0
+
+      - name: taxes
+        data_tests:
+          - not_null
+          - in_range:
+              arguments:
+                min_value: 0
+
+  - name: clean_order_details
+    description: Từng dòng sản phẩm trong đơn hàng.
+    columns:
+      - name: order_detail_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: order_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('clean_orders')
+                field: order_id
+
+      - name: product_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('clean_products')
+                field: product_id
+
+      - name: status_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('clean_order_details_status')
+                field: status_id
+
+      - name: quantity
+        data_tests:
+          - not_null
+          - in_range:
+              arguments:
+                min_value: 0.0001
+
+      - name: unit_price
+        data_tests:
+          - not_null
+          - in_range:
+              arguments:
+                min_value: 0
+
+      - name: discount
+        data_tests:
+          - not_null
+          - in_range:
+              arguments:
+                min_value: 0
+                max_value: 1
