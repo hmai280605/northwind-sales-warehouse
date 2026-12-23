@@ -1,7 +1,8 @@
 {{ config(materialized='table') }}
 
 SELECT
-    shipper_id AS shipper_key,
+    -- Surrogate key do warehouse tự sinh; ID gốc giữ ở cột shipper_id.
+    ROW_NUMBER() OVER (ORDER BY shipper_id) AS shipper_key,
     shipper_id,
     COALESCE(company, 'Unknown') AS company,
     COALESCE(city, 'Unknown') AS city,

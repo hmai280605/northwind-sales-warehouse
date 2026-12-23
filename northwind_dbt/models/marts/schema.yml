@@ -2,34 +2,71 @@ version: 2
 
 models:
   - name: dim_customer
+    description: Dimension khách hàng. Dòng -1 (Unknown) dành cho đơn không khớp khách.
     columns:
       - name: customer_key
+        description: Surrogate key do warehouse sinh.
+        data_tests:
+          - unique
+          - not_null
+
+      # Key sinh bằng ROW_NUMBER() luôn duy nhất, nên phải kiểm tra trùng ở ID gốc.
+      - name: customer_id
+        description: ID gốc của hệ thống nguồn.
         data_tests:
           - unique
           - not_null
 
   - name: dim_employee
+    description: Dimension nhân viên bán hàng.
     columns:
       - name: employee_key
+        description: Surrogate key do warehouse sinh.
+        data_tests:
+          - unique
+          - not_null
+
+      # Key sinh bằng ROW_NUMBER() luôn duy nhất, nên phải kiểm tra trùng ở ID gốc.
+      - name: employee_id
+        description: ID gốc của hệ thống nguồn.
         data_tests:
           - unique
           - not_null
 
   - name: dim_product
+    description: Dimension sản phẩm và danh mục.
     columns:
       - name: product_key
+        description: Surrogate key do warehouse sinh.
+        data_tests:
+          - unique
+          - not_null
+
+      # Key sinh bằng ROW_NUMBER() luôn duy nhất, nên phải kiểm tra trùng ở ID gốc.
+      - name: product_id
+        description: ID gốc của hệ thống nguồn.
         data_tests:
           - unique
           - not_null
 
   - name: dim_shipper
+    description: Dimension đơn vị vận chuyển.
     columns:
       - name: shipper_key
+        description: Surrogate key do warehouse sinh.
+        data_tests:
+          - unique
+          - not_null
+
+      # Key sinh bằng ROW_NUMBER() luôn duy nhất, nên phải kiểm tra trùng ở ID gốc.
+      - name: shipper_id
+        description: ID gốc của hệ thống nguồn.
         data_tests:
           - unique
           - not_null
 
   - name: dim_date
+    description: Lịch trọn năm, dùng cho ngày đặt, ngày giao và ngày thanh toán.
     columns:
       - name: date_key
         data_tests:
@@ -37,6 +74,7 @@ models:
           - not_null
 
   - name: fact_sales
+    description: Mỗi dòng là một dòng sản phẩm trong đơn hàng; dùng phân tích doanh thu và lợi nhuận.
     columns:
       - name: sales_key
         data_tests:
@@ -46,6 +84,10 @@ models:
       - name: order_id
         data_tests:
           - not_null
+          - relationships:
+              arguments:
+                to: ref('fact_orders')
+                field: order_id
 
       - name: customer_key
         data_tests:
@@ -114,3 +156,17 @@ models:
       - name: gross_profit
         data_tests:
           - not_null
+
+      - name: order_status
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['New', 'Invoiced', 'Shipped', 'Closed']
+
+      - name: order_detail_status
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['Not Allocated', 'Allocated', 'Invoiced', 'Shipped', 'On Order', 'No Stock']

@@ -19,8 +19,12 @@ Không cần cài Python, dlt hay dbt: tất cả đã có trong Docker.
 ```bash
 git clone https://github.com/hmai280605/northwind-sales-warehouse.git
 cd northwind-sales-warehouse
+# Chép file .env của nhóm vào thư mục này trước (xem mục bên dưới)
 docker compose up -d --build
 ```
+
+Mật khẩu nằm trong file `.env`, không có trên Git. Xin file này từ thành viên trong nhóm,
+hoặc tự tạo: `cp .env.example .env` rồi điền giá trị.
 
 Lần đầu phải tải và build image nên sẽ lâu. Các bước tạo database, nạp dữ liệu nguồn và
 tạo tài khoản Airflow đều tự động. Kiểm tra trạng thái:
@@ -33,7 +37,7 @@ docker compose ps -a
 
 ## Chạy pipeline
 
-1. Mở http://localhost:18090, đăng nhập `admin` / `admin`.
+1. Mở http://localhost:18090, đăng nhập `admin`, mật khẩu là `AIRFLOW_ADMIN_PASSWORD` trong `.env`.
 2. Bấm nút chạy ở DAG `load_raw_data`. DAG `build_dimension_and_fact_tables` sẽ tự chạy tiếp.
 3. Khi cả hai DAG đều xanh, kiểm tra số liệu:
 
@@ -47,19 +51,19 @@ Sau đó pipeline tự chạy lúc 2:00 sáng mỗi ngày nếu máy và Docker 
 
 ## Địa chỉ và tài khoản
 
-Chỉ dùng trên máy cá nhân.
+Mật khẩu xem trong file `.env`, theo tên biến ở cột cuối.
 
-| Thành phần | Địa chỉ | Database | Tài khoản / mật khẩu |
-|---|---|---|---|
-| Airflow | http://localhost:18090 | | admin / admin |
-| Metabase | http://localhost:13000 | | tự tạo ở lần mở đầu tiên |
-| Backend | localhost:55433 | northwind | northwind / northwind |
-| Data Warehouse | localhost:55434 | warehouse | warehouse / warehouse |
+| Thành phần | Địa chỉ | Database | Tài khoản | Biến mật khẩu |
+|---|---|---|---|---|
+| Airflow | http://localhost:18090 | | admin | `AIRFLOW_ADMIN_PASSWORD` |
+| Metabase | http://localhost:13000 | | tự tạo ở lần mở đầu tiên | |
+| Backend | localhost:55433 | northwind | northwind | `SOURCE_DB_PASSWORD` |
+| Data Warehouse | localhost:55434 | warehouse | warehouse | `DWH_DB_PASSWORD` |
 
 ### Kết nối Metabase với DWH
 
 Chọn PostgreSQL và điền: host `dwh-db`, port `5432`, database `warehouse`,
-username và password đều là `metabase_reader`. Tài khoản này chỉ đọc được schema `marts`.
+username `metabase_reader`, password là `METABASE_READER_PASSWORD` trong `.env`. Tài khoản này chỉ đọc được schema `marts`.
 
 ## Tạo dashboard Metabase
 
@@ -101,7 +105,7 @@ docker compose down -v                       # XOÁ toàn bộ dữ liệu, kể
 ```
 
 Trên Linux, nếu Airflow báo không có quyền ghi file, chạy
-`echo "AIRFLOW_UID=$(id -u)" > .env` rồi `docker compose up -d`.
+`echo "AIRFLOW_UID=$(id -u)" >> .env` rồi `docker compose up -d`.
 
 ## Làm việc nhóm
 

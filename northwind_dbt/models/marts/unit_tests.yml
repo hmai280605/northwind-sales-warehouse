@@ -1,0 +1,96 @@
+version: 2
+
+# Black-box test: đưa input giả vào model, so output với kết quả tính tay.
+# Chạy riêng: dbt test --select test_type:unit
+
+unit_tests:
+  - name: ut_products_discontinued_to_boolean
+    description: Cột discontinued 0/1 của nguồn đổi đúng sang false/true.
+    model: clean_products
+    given:
+      - input: source('northwind', 'products')
+        rows:
+          - {id: 1, product_name: ' Chai ', discontinued: 0}
+          - {id: 2, product_name: '', discontinued: 1}
+    expect:
+      rows:
+        - {product_id: 1, product_name: 'Chai', discontinued: false}
+        - {product_id: 2, product_name: null, discontinued: true}
+
+  - name: ut_fact_sales_amounts
+    description: |
+      10 x 20 giảm 10%, giá vốn 12: gross 200, giảm 20, net 180, lợi nhuận 60.
+      Dòng thứ hai có sản phẩm không tồn tại nên product_key = -1.
+    model: fact_sales
+    given:
+      - input: ref('clean_order_details')
+        rows:
+          - {order_detail_id: 1, order_id: 100, product_id: 7, quantity: 10, unit_price: 20, discount: 0.1, status_id: 3}
+          - {order_detail_id: 2, order_id: 100, product_id: 999, quantity: 1, unit_price: 5, discount: 0, status_id: 3}
+      - input: ref('clean_orders')
+        rows:
+          - {order_id: 100, customer_id: 5, employee_id: 2, shipper_id: 1, order_date: '2025-12-30', shipped_date: '2026-01-02', status_id: 3}
+      - input: ref('dim_customer')
+        rows:
+          - {customer_key: 50, customer_id: 5}
+      - input: ref('dim_employee')
+        rows:
+          - {employee_key: 20, employee_id: 2}
+      - input: ref('dim_product')
+        rows:
+          - {product_key: 70, product_id: 7, standard_cost: 12}
+      - input: ref('dim_shipper')
+        rows:
+          - {shipper_key: 10, shipper_id: 1}
+      - input: ref('dim_date')
+        rows:
+          - {date_key: 20251230, full_date: '2025-12-30'}
+          - {date_key: 20260102, full_date: '2026-01-02'}
+      - input: ref('clean_orders_status')
+        rows:
+          - {status_id: 3, status_name: 'Closed'}
+      - input: ref('clean_order_details_status')
+        rows:
+          - {status_id: 3, status_name: 'Shipped'}
+    expect:
+      rows:
+        - {sales_key: 1, customer_key: 50, product_key: 70, order_date_key: 20251230, shipped_date_key: 20260102, paid_date_key: -1, gross_sales: 200, discount_amount: 20.0, net_sales: 180.0, gross_profit: 60.0}
+        - {sales_key: 2, customer_key: 50, product_key: -1, order_date_key: 20251230, shipped_date_key: 20260102, paid_date_key: -1, gross_sales: 5, discount_amount: 0, net_sales: 5, gross_profit: null}
+
+  - name: ut_fact_orders_totals
+    description: |
+      Đơn 100 có 2 dòng (180 + 20), ship 15, thuế 5: order_total 220 (ship và thuế chỉ cộng một lần).
+      Đơn 101 chưa giao, chưa thanh toán nên days_to_ship và days_to_pay là NULL.
+    model: fact_orders
+    given:
+      - input: ref('clean_orders')
+        rows:
+          - {order_id: 100, customer_id: 5, employee_id: 2, shipper_id: 1, order_date: '2025-01-01', shipped_date: '2025-01-04', paid_date: '2025-01-11', shipping_fee: 15, taxes: 5, payment_type: 'Check', status_id: 3}
+          - {order_id: 101, customer_id: 5, employee_id: 2, shipper_id: 1, order_date: '2025-01-01', shipping_fee: 0, taxes: 0, status_id: 0}
+      - input: ref('fact_sales')
+        rows:
+          - {order_id: 100, quantity: 10, gross_sales: 200, discount_amount: 20, net_sales: 180}
+          - {order_id: 100, quantity: 2, gross_sales: 20, discount_amount: 0, net_sales: 20}
+          - {order_id: 101, quantity: 1, gross_sales: 30, discount_amount: 0, net_sales: 30}
+      - input: ref('dim_customer')
+        rows:
+          - {customer_key: 50, customer_id: 5}
+      - input: ref('dim_employee')
+        rows:
+          - {employee_key: 20, employee_id: 2}
+      - input: ref('dim_shipper')
+        rows:
+          - {shipper_key: 10, shipper_id: 1}
+      - input: ref('dim_date')
+        rows:
+          - {date_key: 20250101, full_date: '2025-01-01'}
+          - {date_key: 20250104, full_date: '2025-01-04'}
+          - {date_key: 20250111, full_date: '2025-01-11'}
+      - input: ref('clean_orders_status')
+        rows:
+          - {status_id: 0, status_name: 'New'}
+          - {status_id: 3, status_name: 'Closed'}
+    expect:
+      rows:
+        - {order_key: 100, order_status: 'Closed', payment_type: 'Check', line_count: 2, net_sales: 200, order_total: 220, days_to_ship: 3, days_to_pay: 10}
+        - {order_key: 101, order_status: 'New', payment_type: 'Unknown', line_count: 1, net_sales: 30, order_total: 30, days_to_ship: null, days_to_pay: null}

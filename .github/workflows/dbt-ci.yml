@@ -1,0 +1,61 @@
+# Tự chạy khi có Pull Request vào main hoặc khi push lên main:
+# dựng 2 database, nạp dữ liệu bằng dlt, chạy dbt build (model + toàn bộ test).
+name: dbt CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      # Mật khẩu tạm, chỉ tồn tại trong lần chạy này. Không phải mật khẩu của nhóm.
+      CI_PASSWORD: ci_only
+      NORTHWIND_SOURCE_DSN: postgresql://northwind:ci_only@127.0.0.1:55433/northwind
+      NORTHWIND_WAREHOUSE_DSN: postgresql://warehouse:ci_only@127.0.0.1:55434/warehouse
+      NORTHWIND_DWH_HOST: 127.0.0.1
+      NORTHWIND_DWH_PORT: "55434"
+      NORTHWIND_DWH_PASSWORD: ci_only
+      DBT_SEND_ANONYMOUS_USAGE_STATS: "false"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Chặn file .env bị đẩy nhầm lên Git
+        run: |
+          if git ls-files --error-unmatch .env >/dev/null 2>&1; then
+            echo "::error::File .env chứa mật khẩu, không được đưa lên Git"
+            exit 1
+          fi
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      # Giữ đúng phiên bản trong airflow/Dockerfile.
+      - name: Cài dlt và dbt
+        run: pip install "dlt[postgres,sql_database]==1.33.0" "dbt-core==1.12.8" "dbt-postgres==1.11.0" "sqlalchemy<2.1"
+
+      - name: Dựng backend và warehouse
+        run: |
+          sed "s/=$/=${CI_PASSWORD}/" .env.example > .env
+          docker compose up -d --wait source-db dwh-db
+
+      - name: Extract - Load
+        run: python dlt_pipeline.py
+
+      - name: dbt build
+        working-directory: northwind_dbt
+        run: dbt build --profiles-dir ../airflow
+
+      - name: So với số liệu chuẩn
+        run: |
+          actual=$(docker compose exec -T dwh-db psql -U warehouse -d warehouse -At -c "SELECT (SELECT COUNT(*) FROM marts.fact_sales), COUNT(*), ROUND(SUM(net_sales),2), ROUND(SUM(order_total),2) FROM marts.fact_orders")
+          echo "$actual"
+          test "$actual" = "20010|8000|6967074.11|7642249.03"

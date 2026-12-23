@@ -3,10 +3,11 @@ northwind_dbt:
   outputs:
     dev:
       type: postgres
-      host: dwh-db
-      port: 5432
+      # Mặc định là mạng Docker; GitHub Actions đổi host và port qua biến môi trường.
+      host: "{{ env_var('NORTHWIND_DWH_HOST', 'dwh-db') }}"
+      port: "{{ env_var('NORTHWIND_DWH_PORT', '5432') | int }}"
       user: warehouse
-      password: "{{ env_var('NORTHWIND_DWH_PASSWORD', 'warehouse') }}"
+      password: "{{ env_var('NORTHWIND_DWH_PASSWORD') }}"
       dbname: warehouse
       schema: public
       threads: 4

@@ -1,7 +1,8 @@
 {{ config(materialized='table') }}
 
 SELECT
-    product_id AS product_key,
+    -- Surrogate key do warehouse tự sinh; ID gốc giữ ở cột product_id.
+    ROW_NUMBER() OVER (ORDER BY product_id) AS product_key,
     product_id,
     product_code,
     COALESCE(product_name, 'Unknown') AS product_name,

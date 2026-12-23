@@ -6,15 +6,18 @@ import dlt
 from dlt.sources.sql_database import sql_database
 from sqlalchemy import create_engine, text
 
-# Local development defaults; override with environment variables in Airflow.
-SOURCE_DSN = os.getenv(
-    "NORTHWIND_SOURCE_DSN",
-    "postgresql://northwind:northwind@127.0.0.1:55433/northwind",
-)
-WAREHOUSE_DSN = os.getenv(
-    "NORTHWIND_WAREHOUSE_DSN",
-    "postgresql://warehouse:warehouse@127.0.0.1:55434/warehouse",
-)
+
+def required_env(name):
+    """Connection strings contain passwords, so they come only from the environment."""
+    value = os.getenv(name)
+    if not value:
+        raise RuntimeError(f"Missing environment variable {name}; see .env.example")
+    return value
+
+
+# docker-compose.yml builds these from .env.
+SOURCE_DSN = required_env("NORTHWIND_SOURCE_DSN")
+WAREHOUSE_DSN = required_env("NORTHWIND_WAREHOUSE_DSN")
 
 TABLES = [
     "orders",

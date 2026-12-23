@@ -5,5 +5,5 @@ SELECT
     NULLIF(TRIM(category), '') AS category,
     standard_cost::numeric AS standard_cost,
     list_price::numeric AS list_price,
-    discontinued::boolean AS discontinued
+    (discontinued <> 0) AS discontinued
 FROM {{ source('northwind', 'products') }}

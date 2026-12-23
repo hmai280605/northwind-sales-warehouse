@@ -2,6 +2,7 @@ version: 2
 
 sources:
   - name: northwind
+    description: 8 bảng dlt nạp nguyên trạng từ backend vào schema staging.
     database: warehouse
     schema: staging
     config:
@@ -10,12 +11,60 @@ sources:
       freshness:
         warn_after: {count: 25, period: hour}
         error_after: {count: 49, period: hour}
+    # Kiểm tra khóa chính ngay khi dữ liệu vừa vào Staging.
     tables:
       - name: customers
+        columns:
+          - name: id
+            data_tests:
+              - unique
+              - not_null
+
       - name: employees
+        columns:
+          - name: id
+            data_tests:
+              - unique
+              - not_null
+
       - name: order_details
+        columns:
+          - name: id
+            data_tests:
+              - unique
+              - not_null
+
       - name: order_details_status
+        columns:
+          - name: id
+            data_tests:
+              - unique
+              - not_null
+
       - name: orders
+        columns:
+          - name: id
+            data_tests:
+              - unique
+              - not_null
+
       - name: orders_status
+        columns:
+          - name: id
+            data_tests:
+              - unique
+              - not_null
+
       - name: products
+        columns:
+          - name: id
+            data_tests:
+              - unique
+              - not_null
+
       - name: shippers
+        columns:
+          - name: id
+            data_tests:
+              - unique
+              - not_null

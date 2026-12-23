@@ -1,7 +1,8 @@
 {{ config(materialized='table') }}
 
 SELECT
-    employee_id AS employee_key,
+    -- Surrogate key do warehouse tự sinh; ID gốc giữ ở cột employee_id.
+    ROW_NUMBER() OVER (ORDER BY employee_id) AS employee_key,
     employee_id,
     first_name,
     last_name,
