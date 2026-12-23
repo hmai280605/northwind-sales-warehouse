@@ -8,6 +8,8 @@ import pendulum
 from airflow import DAG
 from airflow.operators.bash import BashOperator
 
+from canh_bao import bao_loi
+
 PROJECT_DIR = "/opt/airflow/project"
 DBT_DIR = f"{PROJECT_DIR}/northwind_dbt"
 
@@ -15,6 +17,7 @@ default_args = {
     "owner": "northwind",
     "retries": 1,
     "retry_delay": timedelta(minutes=2),
+    "on_failure_callback": bao_loi,
 }
 
 

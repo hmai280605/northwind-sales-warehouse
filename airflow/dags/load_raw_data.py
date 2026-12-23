@@ -6,12 +6,15 @@ from airflow import DAG
 from airflow.operators.bash import BashOperator
 from airflow.operators.trigger_dagrun import TriggerDagRunOperator
 
+from canh_bao import bao_loi
+
 PROJECT_DIR = "/opt/airflow/project"
 
 default_args = {
     "owner": "northwind",
     "retries": 1,
     "retry_delay": timedelta(minutes=2),
+    "on_failure_callback": bao_loi,
 }
 
 with DAG(
