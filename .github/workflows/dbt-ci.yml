@@ -40,7 +40,7 @@ jobs:
 
       # Giữ đúng phiên bản trong airflow/Dockerfile.
       - name: Cài dlt và dbt
-        run: pip install "dlt[postgres,sql_database]==1.33.0" "dbt-core==1.12.8" "dbt-postgres==1.11.0"
+        run: pip install "dlt[postgres,sql_database]==1.33.0" "dbt-core==1.12.8" "dbt-postgres==1.11.0" "sqlalchemy<2.1"
 
       - name: Dựng backend và warehouse
         run: |
