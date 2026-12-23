@@ -9,7 +9,7 @@
 | Black box (unit test) | Input cho trước có ra đúng output không? | `models/marts/unit_tests.yml` |
 | White box | Logic SQL bên trong có đúng không? | Đọc và review SQL khi duyệt Pull Request |
 
-Tổng cộng 142 data test và 3 unit test.
+Tổng cộng 153 data test và 3 unit test.
 
 ## Test chạy lúc nào
 
@@ -20,7 +20,7 @@ source_freshness → test_staging → cleaning → test_cleaning → snapshot
 → dimensions → test_dimensions → fact_sales → fact_orders → dbt_test (toàn bộ)
 ```
 
-Tầng nào có test lỗi thì DAG dừng tại đó. Mỗi Pull Request cũng chạy lại toàn bộ trên GitHub Actions.
+Tầng nào có test lỗi thì DAG dừng tại đó và gửi email cảnh báo (nếu đã đặt các biến `ALERT_EMAIL_*` trong `.env`). Mỗi Pull Request cũng chạy lại toàn bộ trên GitHub Actions.
 
 ## Test case
 
@@ -39,6 +39,7 @@ Tầng nào có test lỗi thì DAG dừng tại đó. Mỗi Pull Request cũng 
 | TC11 | Tổng fact khớp Staging | Toàn bộ dữ liệu | Không lệch | `assert_fact_*_reconciles` |
 | TC12 | Ngày giao, thanh toán nằm trong lịch | Đơn 2025 giao tháng 1/2026 | Key ngày khác -1 | `assert_date_keys_match` |
 | TC13 | Dòng fact rơi vào Unknown | Khách không có trong danh mục | Cảnh báo, không dừng pipeline | `assert_no_unknown_keys` |
+| TC14 | Các phiên bản lịch sử không chồng thời gian | Sản phẩm đổi giá bán | 2 dòng: bản cũ đã đóng, bản mới đang hiệu lực | `assert_history_no_overlap` |
 
 ## Lệnh thường dùng
 
@@ -55,9 +56,21 @@ dbt test --select fact_sales          # test liên quan một bảng
 `snapshots.snap_customers` và `snapshots.snap_products` giữ mọi phiên bản kể từ lần chạy đầu tiên.
 Dòng hiện hành có `dbt_valid_to` là NULL.
 
+`marts.dim_customer_history` và `marts.dim_product_history` là dimension SCD Type 2 dựng từ snapshot:
+mỗi phiên bản một dòng, có `valid_from`, `valid_to`, `is_current`. Dùng để tra lịch sử.
+
 ## Giới hạn hiện tại
 
-- Dimension trong `marts` là SCD Type 1: chỉ giữ giá trị mới nhất. Muốn dùng lịch sử trong báo cáo, cần dựng dimension
-  từ snapshot và nối fact theo khoảng ngày hiệu lực. Nếu chỉ nối theo ID gốc, doanh thu sẽ bị cộng lặp.
+- Hai bảng fact nối với dimension SCD Type 1 (giá trị mới nhất). Lịch sử chỉ có từ ngày chạy snapshot đầu tiên
+  (12/2026), còn đơn hàng thuộc 2023-2025, nên chưa thể nối fact với phiên bản tại thời điểm đặt hàng.
+  Khi có đủ lịch sử, phải nối theo ID gốc và khoảng ngày hiệu lực; nếu chỉ nối theo ID gốc, doanh thu sẽ bị cộng lặp.
 - Surrogate key sinh bằng `ROW_NUMBER()` nên có thể đổi giữa các lần dựng lại. Fact được dựng lại cùng dimension
   nên số liệu không sai, nhưng không nên lưu key này ở hệ thống khác.
+
+## Đưa code lên máy chủ
+
+Sau khi Pull Request đã merge, chạy trên máy chủ:
+
+```bash
+bash scripts/cap_nhat_server.sh
+```

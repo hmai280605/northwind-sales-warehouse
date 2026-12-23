@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: dim_product_history
+    description: Lịch sử sản phẩm (SCD Type 2), mỗi phiên bản một dòng. Bắt đầu ghi từ lần chạy snapshot đầu tiên.
+    columns:
+      - name: product_history_key
+        data_tests:
+          - unique
+          - not_null
+      - name: product_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_product')
+                field: product_id
+              config:
+                # Bản ghi đã xoá ở nguồn vẫn còn trong lịch sử.
+                where: is_current
+      - name: valid_from
+        data_tests:
+          - not_null
+
+  - name: dim_customer_history
+    description: Lịch sử khách hàng (SCD Type 2), mỗi phiên bản một dòng. Bắt đầu ghi từ lần chạy snapshot đầu tiên.
+    columns:
+      - name: customer_history_key
+        data_tests:
+          - unique
+          - not_null
+      - name: customer_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_customer')
+                field: customer_id
+              config:
+                # Bản ghi đã xoá ở nguồn vẫn còn trong lịch sử.
+                where: is_current
+      - name: valid_from
+        data_tests:
+          - not_null

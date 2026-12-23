@@ -17,6 +17,10 @@ x-airflow-common: &airflow-common
     NORTHWIND_SOURCE_DSN: postgresql://northwind:${SOURCE_DB_PASSWORD:?Thieu trong file .env}@source-db:5432/northwind
     NORTHWIND_WAREHOUSE_DSN: postgresql://warehouse:${DWH_DB_PASSWORD:?Thieu trong file .env}@dwh-db:5432/warehouse
     NORTHWIND_DWH_PASSWORD: ${DWH_DB_PASSWORD:?Thieu trong file .env}
+    # Email cảnh báo khi pipeline lỗi; để trống thì chỉ ghi log.
+    ALERT_EMAIL_FROM: ${ALERT_EMAIL_FROM:-}
+    ALERT_EMAIL_APP_PASSWORD: ${ALERT_EMAIL_APP_PASSWORD:-}
+    ALERT_EMAIL_TO: ${ALERT_EMAIL_TO:-}
   volumes:
     - ./airflow/dags:/opt/airflow/dags
     - ./airflow/logs:/opt/airflow/logs
