@@ -80,6 +80,29 @@ docker compose exec -e METABASE_URL=http://metabase:3000 airflow-scheduler pytho
 
 4. Trong Metabase, mở bộ sưu tập `Northwind Sales Performance` để xem dashboard.
 
+## Cách dùng dashboard
+
+Dashboard `Northwind Sales Performance` có 3 tab:
+
+| Tab | Nội dung | Câu hỏi |
+|---|---|---|
+| Sales Overview | Doanh thu, lợi nhuận, số đơn, xu hướng theo tháng, giảm giá, doanh thu theo bang | BQ1 - BQ3 |
+| Product and Customer | Danh mục, top sản phẩm, nhóm khách hàng, khách mua lại | BQ4 - BQ6 |
+| Operations | Kết quả theo nhân viên, đơn vị vận chuyển, trạng thái đơn | BQ7, BQ8 |
+
+Bộ lọc dùng chung: Order Date, Category, State, Employee. Category không áp dụng cho các
+biểu đồ lấy từ `fact_orders`, vì một đơn có thể gồm nhiều danh mục.
+
+Khi không lọc, số liệu đúng là 8.000 đơn và net sales 6.967.074,11.
+
+## Kiểm thử và cảnh báo
+
+- 153 data test và 3 unit test, chạy sau từng tầng. Tầng nào có test lỗi thì pipeline dừng tại đó.
+- Pipeline lỗi thì gửi email cho nhóm, nếu đã điền các biến `ALERT_EMAIL_*` trong `.env`.
+- Mỗi Pull Request được GitHub Actions chạy lại toàn bộ test.
+
+Chi tiết và danh sách test case: [docs/kiem_thu.md](docs/kiem_thu.md).
+
 ## Cấu trúc thư mục
 
 | Đường dẫn | Nội dung |
@@ -90,9 +113,12 @@ docker compose exec -e METABASE_URL=http://metabase:3000 airflow-scheduler pytho
 | `mywind/`, `northwind_goc/` | Northwind gốc |
 | `dlt_pipeline.py` | Extract-Load 8 bảng vào Staging |
 | `init_warehouse.sql` | Tạo schema và tài khoản chỉ đọc |
-| `northwind_dbt/` | Model làm sạch, 5 dimension, 2 fact, test |
+| `northwind_dbt/` | Model làm sạch, 5 dimension, 2 bảng lịch sử (SCD Type 2), 2 fact, snapshot, test |
 | `airflow/` | Image Airflow và 2 DAG |
-| `metabase/` | Phần BI |
+| `metabase/` | Script khai báo quan hệ và tạo dashboard |
+| `docs/` | Tài liệu kiểm thử |
+| `scripts/` | Script cập nhật máy chủ sau khi merge |
+| `.github/workflows/` | CI chạy dbt test |
 
 ## Lệnh thường dùng
 
@@ -109,4 +135,9 @@ Trên Linux, nếu Airflow báo không có quyền ghi file, chạy
 
 ## Làm việc nhóm
 
-Chạy `git pull` trước khi sửa. Mỗi bạn sửa trong thư mục của mảng mình, sau đó commit và push.
+Không push thẳng vào `main`. Mỗi lần sửa:
+
+1. `git switch main`, `git pull`, rồi tạo nhánh mới: `git switch -c ten-viec`.
+2. Sửa, commit, push nhánh và tạo Pull Request.
+3. Chờ CI xanh, một bạn khác review rồi merge.
+4. Trên máy đang chạy Docker cho cả nhóm: `git switch main`, rồi `bash scripts/cap_nhat_server.sh`.
